@@ -2,20 +2,20 @@
   "name": "kode",
   "displayName": "Kode",
   "description": "Language support for the Kode programming language — syntax highlighting, snippets, bracket matching, folding, and smart indentation.",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "publisher": "ecocee",
   "icon": "icons/logo.png",
   "author": {
     "name": "Ecocee"
   },
   "license": "MIT",
-  "homepage": "https://github.com/ecocee/kode",
+  "homepage": "https://github.com/ecocee/Kode",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ecocee/kode.git"
+    "url": "https://github.com/ecocee/Kode.git"
   },
   "bugs": {
-    "url": "https://github.com/ecocee/kode/issues"
+    "url": "https://github.com/ecocee/Kode/issues"
   },
   "engines": {
     "vscode": "^1.75.0"
@@ -31,6 +31,10 @@
     "syntax",
     "systems"
   ],
+  "galleryBanner": {
+    "color": "#0b1020",
+    "theme": "dark"
+  },
   "contributes": {
     "languages": [
       {
@@ -39,8 +43,7 @@
           "Kode"
         ],
         "extensions": [
-          ".kode",
-          ".kbc"
+          ".kode"
         ],
         "configuration": "./language-configuration.json",
         "firstLine": "#!/usr/bin/env kode",

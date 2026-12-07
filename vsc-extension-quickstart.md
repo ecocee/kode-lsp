@@ -1,29 +1,43 @@
-# Welcome to your VS Code Extension
+# Developing the Kode extension
 
-## What's in the folder
+This folder is a VS Code language extension for `.kode` files. It contributes a
+TextMate grammar, snippets, a language configuration, a dark theme and file
+icons. It does not ship the Kode compiler or a language server.
 
-* This folder contains all of the files necessary for your extension.
-* `package.json` - this is the manifest file in which you declare your language support and define the location of the grammar file that has been copied into your extension.
-* `syntaxes/kode.tmLanguage.json` - this is the Text mate grammar file that is used for tokenization.
-* `language-configuration.json` - this is the language configuration, defining the tokens that are used for comments and brackets.
+## Files
 
-## Get up and running straight away
+- `package.json` — the manifest: language id, `.kode` extension, grammar,
+  snippets, theme and icon contributions.
+- `syntaxes/kode.tmLanguage.json` — the TextMate grammar.
+- `snippets/kode.json` — the snippet set.
+- `language-configuration.json` — comments, brackets, indentation and folding.
+- `themes/kode-style.json` — the dark “Kode Style” theme.
 
-* Make sure the language configuration settings in `language-configuration.json` are accurate.
-* Press `F5` to open a new window with your extension loaded.
-* Create a new file with a file name suffix matching your language.
-* Verify that syntax highlighting works and that the language configuration settings are working.
+## Run it
 
-## Make changes
+1. Open this folder in VS Code.
+2. Press `F5` to launch an Extension Development Host.
+3. Create a file ending in `.kode` and check highlighting, snippets and
+   indentation.
 
-* You can relaunch the extension from the debug toolbar after making changes to the files listed above.
-* You can also reload (`Ctrl+R` or `Cmd+R` on Mac) the VS Code window with your extension to load your changes.
+Changes to the grammar or snippets are picked up after reloading the
+development window (`Ctrl+R` / `Cmd+R`).
 
-## Add more language features
+## Package it
 
-* To add features such as IntelliSense, hovers and validators check out the VS Code extenders documentation at https://code.visualstudio.com/api/language-extensions/overview
+```bash
+npm install
+npx vsce package
+```
 
-## Install your extension
+That writes a `.vsix` you can install with
+`code --install-extension kode-0.1.6.vsix`.
 
-* To start using your extension with Visual Studio Code copy it into the `<user home>/.vscode/extensions` folder and restart Code.
-* To share your extension with the world, read on https://code.visualstudio.com/api/working-with-extensions/publishing-extension about publishing an extension.
+## Keep the syntax honest
+
+The source of truth is the compiler in
+[ecocee/Kode](https://github.com/ecocee/Kode): `docs/cheatsheet.md`,
+`docs/spec/` and `examples/tour.kode`. When the language changes, update the
+grammar, the snippets and this extension's README in the same change.
+
+`kode fmt` is the formatter. This extension intentionally does not provide one.

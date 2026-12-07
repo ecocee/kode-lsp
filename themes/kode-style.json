@@ -1,371 +1,291 @@
 {
-	"name": "Kode Style",
-	"type": "dark",
-	"colors": {
-		"editor.background": "#0d1117",
-		"editor.foreground": "#c9d1d9",
-		"editor.lineHighlightBackground": "#161b2226",
-		"editor.selectionBackground": "#264f78",
-		"editor.inactiveSelectionBackground": "#264f7840",
-		"editor.lineNumberForegroundColor": "#8b949e",
-		"editor.lineNumberActiveForegroundColor": "#e6edf3",
-		"editor.selectionHighlightBackground": "#69b3ad40",
-		"editorIndentGuide.background": "#30363d",
-		"editorIndentGuide.activeBackground": "#484f58",
-		"editorCursor.foreground": "#58a6ff",
-		"editorBracketMatch.background": "#30363d",
-		"editorBracketMatch.border": "#58a6ff",
-		"editorLink.activeForeground": "#58a6ff"
-	},
-	"tokenColors": [
-		{
-			"name": "Comment line",
-			"scope": "comment.line.double-slash.kode",
-			"settings": {
-				"foreground": "#8b949e",
-				"fontStyle": "italic"
-			}
-		},
-		{
-			"name": "Comment block",
-			"scope": "comment.block.kode",
-			"settings": {
-				"foreground": "#8b949e",
-				"fontStyle": "italic"
-			}
-		},
-		{
-			"name": "Comment documentation",
-			"scope": "comment.line.documentation.kode",
-			"settings": {
-				"foreground": "#8b949e",
-				"fontStyle": "italic"
-			}
-		},
-		{
-			"name": "Comment block documentation",
-			"scope": "comment.block.documentation.kode",
-			"settings": {
-				"foreground": "#8b949e",
-				"fontStyle": "italic"
-			}
-		},
-		{
-			"name": "String",
-			"scope": "string.quoted.double.kode",
-			"settings": {
-				"foreground": "#a5d6ff"
-			}
-		},
-		{
-			"name": "String single quote",
-			"scope": "string.quoted.single.kode",
-			"settings": {
-				"foreground": "#a5d6ff"
-			}
-		},
-		{
-			"name": "String template",
-			"scope": "string.template.kode",
-			"settings": {
-				"foreground": "#a5d6ff"
-			}
-		},
-		{
-			"name": "String escape",
-			"scope": "constant.character.escape.kode",
-			"settings": {
-				"foreground": "#f0883e"
-			}
-		},
-		{
-			"name": "String escape hex",
-			"scope": "constant.character.escape.hex.kode",
-			"settings": {
-				"foreground": "#f0883e"
-			}
-		},
-		{
-			"name": "String escape unicode",
-			"scope": "constant.character.escape.unicode.kode",
-			"settings": {
-				"foreground": "#f0883e"
-			}
-		},
-		{
-			"name": "String interpolation",
-			"scope": "variable.interpolation.kode",
-			"settings": {
-				"foreground": "#79c0ff"
-			}
-		},
-		{
-			"name": "Number",
-			"scope": [
-				"constant.numeric.hex.kode",
-				"constant.numeric.binary.kode",
-				"constant.numeric.octal.kode",
-				"constant.numeric.float.kode",
-				"constant.numeric.integer.kode"
-			],
-			"settings": {
-				"foreground": "#79c0ff"
-			}
-		},
-		{
-			"name": "Number suffix",
-			"scope": "constant.numeric.suffix.kode",
-			"settings": {
-				"foreground": "#79c0ff"
-			}
-		},
-		{
-			"name": "Import declaration",
-			"scope": [
-				"keyword.declaration.import.kode",
-				"keyword.declaration.export.kode"
-			],
-			"settings": {
-				"foreground": "#d2a8ff",
-				"fontStyle": "bold"
-			}
-		},
-		{
-			"name": "Import path",
-			"scope": [
-				"entity.name.import.path.kode",
-				"entity.name.import.kode"
-			],
-			"settings": {
-				"foreground": "#a5d6ff"
-			}
-		},
-		{
-			"name": "Import module path",
-			"scope": "entity.name.import.module.kode",
-			"settings": {
-				"foreground": "#a5d6ff"
-			}
-		},
-		{
-			"name": "Import alias",
-			"scope": "entity.name.import.alias.kode",
-			"settings": {
-				"foreground": "#ff7b72"
-			}
-		},
-		{
-			"name": "Export name",
-			"scope": "entity.name.export.kode",
-			"settings": {
-				"foreground": "#ff7b72"
-			}
-		},
-		{
-			"name": "Keyword control",
-			"scope": [
-				"keyword.control.conditional.kode",
-				"keyword.control.iteration.kode",
-				"keyword.control.return.kode"
-			],
-			"settings": {
-				"foreground": "#ff7b72",
-				"fontStyle": "bold"
-			}
-		},
-		{
-			"name": "Keyword declaration",
-			"scope": [
-				"keyword.declaration.kode",
-				"storage.type.function.kode",
-				"storage.type.struct.kode",
-				"storage.type.enum.kode"
-			],
-			"settings": {
-				"foreground": "#ffa657",
-				"fontStyle": "bold"
-			}
-		},
-		{
-			"name": "Keyword type operator",
-			"scope": "keyword.operator.type.kode",
-			"settings": {
-				"foreground": "#79c0ff",
-				"fontStyle": "bold"
-			}
-		},
-		{
-			"name": "Keyword exception",
-			"scope": "keyword.exception.kode",
-			"settings": {
-				"foreground": "#ff7b72",
-				"fontStyle": "bold"
-			}
-		},
-		{
-			"name": "Keyword other",
-			"scope": "keyword.other.kode",
-			"settings": {
-				"foreground": "#ffa657"
-			}
-		},
-		{
-			"name": "Constant language",
-			"scope": "constant.language.kode",
-			"settings": {
-				"foreground": "#ffa657"
-			}
-		},
-		{
-			"name": "Variable language",
-			"scope": "variable.language.kode",
-			"settings": {
-				"foreground": "#ffa657"
-			}
-		},
-		{
-			"name": "Attribute",
-			"scope": "meta.attribute.kode",
-			"settings": {
-				"foreground": "#f0883e"
-			}
-		},
-		{
-			"name": "Decorator",
-			"scope": "meta.decorator.kode",
-			"settings": {
-				"foreground": "#f0883e"
-			}
-		},
-		{
-			"name": "Struct type name",
-			"scope": "entity.name.type.struct.kode",
-			"settings": {
-				"foreground": "#ffa657"
-			}
-		},
-		{
-			"name": "Enum type name",
-			"scope": "entity.name.type.enum.kode",
-			"settings": {
-				"foreground": "#ffa657"
-			}
-		},
-		{
-			"name": "Type name",
-			"scope": "entity.name.type.kode",
-			"settings": {
-				"foreground": "#ffa657"
-			}
-		},
-		{
-			"name": "Primitive type",
-			"scope": "storage.type.primitive.kode",
-			"settings": {
-				"foreground": "#ff7b72",
-				"fontStyle": "bold"
-			}
-		},
-		{
-			"name": "Storage type",
-			"scope": "storage.type.kode",
-			"settings": {
-				"foreground": "#ff7b72"
-			}
-		},
-		{
-			"name": "Storage modifier",
-			"scope": "storage.modifier.kode",
-			"settings": {
-				"foreground": "#79c0ff"
-			}
-		},
-		{
-			"name": "Generic type parameters",
-			"scope": "meta.generic.kode",
-			"settings": {
-				"foreground": "#79c0ff"
-			}
-		},
-		{
-			"name": "Generic type variable",
-			"scope": "entity.name.type.parameter.kode",
-			"settings": {
-				"foreground": "#79c0ff",
-				"fontStyle": "bold"
-			}
-		},
-		{
-			"name": "Function name",
-			"scope": "entity.name.function.kode",
-			"settings": {
-				"foreground": "#d2a8ff",
-				"fontStyle": "bold"
-			}
-		},
-		{
-			"name": "Function body",
-			"scope": "meta.function.body.kode",
-			"settings": {
-				"foreground": "#c9d1d9"
-			}
-		},
-		{
-			"name": "Method name",
-			"scope": "entity.name.method.kode",
-			"settings": {
-				"foreground": "#d2a8ff",
-				"fontStyle": "bold"
-			}
-		},
-		{
-			"name": "Macro name",
-			"scope": "entity.name.macro.kode",
-			"settings": {
-				"foreground": "#ffa657"
-			}
-		},
-		{
-			"name": "Constant",
-			"scope": "constant.other.result.kode",
-			"settings": {
-				"foreground": "#d2a8ff"
-			}
-		},
-		{
-			"name": "Punctuation",
-			"scope": [
-				"punctuation.separator.kode",
-				"punctuation.bracket.kode",
-				"punctuation.accessor.kode",
-				"punctuation.definition.generic.begin.kode",
-				"punctuation.definition.generic.end.kode",
-				"punctuation.definition.block.begin.kode"
-			],
-			"settings": {
-				"foreground": "#8b949e"
-			}
-		},
-		{
-			"name": "Operator",
-			"scope": [
-				"keyword.operator.arithmetic.kode",
-				"keyword.operator.increment.kode",
-				"keyword.operator.comparison.kode",
-				"keyword.operator.logical.kode",
-				"keyword.operator.bitwise.kode",
-				"keyword.operator.assignment.kode",
-				"keyword.operator.ternary.kode",
-				"keyword.operator.pointer.kode",
-				"keyword.operator.range.kode",
-				"keyword.operator.arrow.kode",
-				"keyword.operator.arrow.return.kode",
-				"keyword.operator.scope.kode"
-			],
-			"settings": {
-				"foreground": "#ffa657",
-				"fontStyle": "bold"
-			}
-		}
-	]
+  "name": "Kode Style",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#0d1117",
+    "editor.foreground": "#c9d1d9",
+    "editor.lineHighlightBackground": "#161b2226",
+    "editor.selectionBackground": "#264f78",
+    "editor.inactiveSelectionBackground": "#264f7840",
+    "editor.lineNumberForegroundColor": "#8b949e",
+    "editor.lineNumberActiveForegroundColor": "#e6edf3",
+    "editor.selectionHighlightBackground": "#69b3ad40",
+    "editorIndentGuide.background": "#30363d",
+    "editorIndentGuide.activeBackground": "#484f58",
+    "editorCursor.foreground": "#58a6ff",
+    "editorBracketMatch.background": "#30363d",
+    "editorBracketMatch.border": "#58a6ff",
+    "editorLink.activeForeground": "#58a6ff"
+  },
+  "tokenColors": [
+    {
+      "name": "Comment line",
+      "scope": "comment.line.double-slash.kode",
+      "settings": {
+        "foreground": "#8b949e",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Comment block",
+      "scope": "comment.block.kode",
+      "settings": {
+        "foreground": "#8b949e",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Comment documentation",
+      "scope": "comment.line.documentation.kode",
+      "settings": {
+        "foreground": "#8b949e",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Comment block documentation",
+      "scope": "comment.block.documentation.kode",
+      "settings": {
+        "foreground": "#8b949e",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "String",
+      "scope": "string.quoted.double.kode",
+      "settings": {
+        "foreground": "#a5d6ff"
+      }
+    },
+    {
+      "name": "String escape",
+      "scope": "constant.character.escape.kode",
+      "settings": {
+        "foreground": "#f0883e"
+      }
+    },
+    {
+      "name": "String escape hex",
+      "scope": "constant.character.escape.hex.kode",
+      "settings": {
+        "foreground": "#f0883e"
+      }
+    },
+    {
+      "name": "String escape unicode",
+      "scope": "constant.character.escape.unicode.kode",
+      "settings": {
+        "foreground": "#f0883e"
+      }
+    },
+    {
+      "name": "String interpolation",
+      "scope": "variable.interpolation.kode",
+      "settings": {
+        "foreground": "#79c0ff"
+      }
+    },
+    {
+      "name": "Number",
+      "scope": [
+        "constant.numeric.hex.kode",
+        "constant.numeric.binary.kode",
+        "constant.numeric.octal.kode",
+        "constant.numeric.float.kode",
+        "constant.numeric.integer.kode"
+      ],
+      "settings": {
+        "foreground": "#79c0ff"
+      }
+    },
+    {
+      "name": "Import path",
+      "scope": [
+        "entity.name.import.path.kode",
+        "entity.name.import.kode"
+      ],
+      "settings": {
+        "foreground": "#a5d6ff"
+      }
+    },
+    {
+      "name": "Import module path",
+      "scope": "entity.name.import.module.kode",
+      "settings": {
+        "foreground": "#a5d6ff"
+      }
+    },
+    {
+      "name": "Import alias",
+      "scope": "entity.name.import.alias.kode",
+      "settings": {
+        "foreground": "#ff7b72"
+      }
+    },
+    {
+      "name": "Keyword control",
+      "scope": [
+        "keyword.control.conditional.kode",
+        "keyword.control.iteration.kode",
+        "keyword.control.return.kode"
+      ],
+      "settings": {
+        "foreground": "#ff7b72",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Keyword type operator",
+      "scope": "keyword.operator.type.kode",
+      "settings": {
+        "foreground": "#79c0ff",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Keyword exception",
+      "scope": "keyword.exception.kode",
+      "settings": {
+        "foreground": "#ff7b72",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Keyword other",
+      "scope": "keyword.other.kode",
+      "settings": {
+        "foreground": "#ffa657"
+      }
+    },
+    {
+      "name": "Constant language",
+      "scope": "constant.language.kode",
+      "settings": {
+        "foreground": "#ffa657"
+      }
+    },
+    {
+      "name": "Variable language",
+      "scope": "variable.language.kode",
+      "settings": {
+        "foreground": "#ffa657"
+      }
+    },
+    {
+      "name": "Enum type name",
+      "scope": "entity.name.type.enum.kode",
+      "settings": {
+        "foreground": "#ffa657"
+      }
+    },
+    {
+      "name": "Type name",
+      "scope": "entity.name.type.kode",
+      "settings": {
+        "foreground": "#ffa657"
+      }
+    },
+    {
+      "name": "Primitive type",
+      "scope": "storage.type.primitive.kode",
+      "settings": {
+        "foreground": "#ff7b72",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Storage type",
+      "scope": "storage.type.kode",
+      "settings": {
+        "foreground": "#ff7b72"
+      }
+    },
+    {
+      "name": "Storage modifier",
+      "scope": "storage.modifier.kode",
+      "settings": {
+        "foreground": "#79c0ff"
+      }
+    },
+    {
+      "name": "Generic type parameters",
+      "scope": "meta.generic.kode",
+      "settings": {
+        "foreground": "#79c0ff"
+      }
+    },
+    {
+      "name": "Generic type variable",
+      "scope": "entity.name.type.parameter.kode",
+      "settings": {
+        "foreground": "#79c0ff",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Function name",
+      "scope": "entity.name.function.kode",
+      "settings": {
+        "foreground": "#d2a8ff",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Function body",
+      "scope": "meta.function.body.kode",
+      "settings": {
+        "foreground": "#c9d1d9"
+      }
+    },
+    {
+      "name": "Method name",
+      "scope": "entity.name.method.kode",
+      "settings": {
+        "foreground": "#d2a8ff",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Punctuation",
+      "scope": [
+        "punctuation.separator.kode",
+        "punctuation.bracket.kode",
+        "punctuation.accessor.kode",
+        "punctuation.definition.generic.begin.kode",
+        "punctuation.definition.generic.end.kode",
+        "punctuation.definition.block.begin.kode"
+      ],
+      "settings": {
+        "foreground": "#8b949e"
+      }
+    },
+    {
+      "name": "Operator",
+      "scope": [
+        "keyword.operator.arithmetic.kode",
+        "keyword.operator.increment.kode",
+        "keyword.operator.comparison.kode",
+        "keyword.operator.logical.kode",
+        "keyword.operator.bitwise.kode",
+        "keyword.operator.assignment.kode",
+        "keyword.operator.ternary.kode",
+        "keyword.operator.pointer.kode",
+        "keyword.operator.range.kode",
+        "keyword.operator.arrow.kode",
+        "keyword.operator.arrow.return.kode",
+        "keyword.operator.scope.kode"
+      ],
+      "settings": {
+        "foreground": "#ffa657",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Built-in type",
+      "scope": "support.type.kode",
+      "settings": {
+        "foreground": "#ffa657"
+      }
+    }
+  ]
 }

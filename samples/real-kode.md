@@ -8,7 +8,7 @@ print("hello world")
 
 ### TOUR
 ```kode
-// A quick tour of Kode v0.1
+// A quick tour of Kode 0.3
 const GREETING = "Hello"
 const PI = 3.14159
 
@@ -155,5 +155,25 @@ if args().len() > 0 {
 }
 
 serve(port, routes)
+
+```
+
+### TASKS
+```kode
+// Tasks and channels
+jobs: Channel<int> = channel()
+
+fn produce(out: Channel<int>) {
+    for i in 0..3 {
+        send(out, i)
+    }
+    close(out)
+}
+
+t = spawn produce(jobs)
+for i in 0..3 {
+    print("got", recv(jobs))
+}
+await t
 
 ```

@@ -1,314 +1,283 @@
 {
-	"Function": {
-		"prefix": "func",
-		"body": [
-			"func ${1:name}(${2:params}) -> ${3:returnType} {",
-			"\t${0}",
-			"}"
-		],
-		"description": "Define a function"
-	},
-	"Main Function": {
-		"prefix": "main",
-		"body": [
-			"func main() {",
-			"\t${0}",
-			"}"
-		],
-		"description": "Define main function"
-	},
-	"Generic Function": {
-		"prefix": "funcg",
-		"body": [
-			"func ${1:name}<${2:T}>(${3:params}) -> ${4:returnType} {",
-			"\t${0}",
-			"}"
-		],
-		"description": "Define a generic function"
-	},
-	"If Statement": {
-		"prefix": "if",
-		"body": [
-			"if (${1:condition}) {",
-			"\t${2}",
-			"}"
-		],
-		"description": "If statement"
-	},
-	"If-Else": {
-		"prefix": "ifelse",
-		"body": [
-			"if (${1:condition}) {",
-			"\t${2}",
-			"} else {",
-			"\t${3}",
-			"}"
-		],
-		"description": "If-else statement"
-	},
-	"While Loop": {
-		"prefix": "while",
-		"body": [
-			"while (${1:condition}) {",
-			"\t${0}",
-			"}"
-		],
-		"description": "While loop"
-	},
-	"For Loop": {
-		"prefix": "for",
-		"body": [
-			"for (let ${1:i} = 0; $1 < ${2:count}; $1 = $1 + 1) {",
-			"\t${0}",
-			"}"
-		],
-		"description": "For loop"
-	},
-	"For-In Loop": {
-		"prefix": "forin",
-		"body": [
-			"for (let ${1:item} in ${2:collection}) {",
-			"\t${0}",
-			"}"
-		],
-		"description": "For-in loop"
-	},
-	"Do-While Loop": {
-		"prefix": "dowhile",
-		"body": [
-			"do {",
-			"\t${0}",
-			"} while (${1:condition})"
-		],
-		"description": "Do-while loop"
-	},
-	"Match Expression": {
-		"prefix": "match",
-		"body": [
-			"match (${1:value}) {",
-			"\t${2:pattern} => ${3:result},",
-			"\t_ => ${4:default}",
-			"}"
-		],
-		"description": "Match expression"
-	},
-	"Match with Guard": {
-		"prefix": "matchguard",
-		"body": [
-			"match (${1:value}) {",
-			"\t${2:pattern} if ${3:condition} => ${4:result},",
-			"\t_ => ${5:default}",
-			"}"
-		],
-		"description": "Match with guard clause"
-	},
-	"Struct Definition": {
-		"prefix": "struct",
-		"body": [
-			"struct ${1:StructName} {",
-			"\t${2:field}: ${3:type}",
-			"}"
-		],
-		"description": "Define a struct"
-	},
-	"Generic Struct": {
-		"prefix": "structg",
-		"body": [
-			"struct ${1:StructName}<${2:T}> {",
-			"\tvalue: $2",
-			"}"
-		],
-		"description": "Define a generic struct"
-	},
-	"Struct with Impl": {
-		"prefix": "structimpl",
-		"body": [
-			"struct ${1:StructName} {",
-			"\t${2:field}: ${3:type}",
-			"}",
-			"",
-			"impl $1 {",
-			"\tfunc ${4:method}() -> ${5:returnType} {",
-			"\t\t${0}",
-			"\t}",
-			"}"
-		],
-		"description": "Struct with implementation"
-	},
-	"Enum Definition": {
-		"prefix": "enum",
-		"body": [
-			"enum ${1:EnumName} {",
-			"\t${2:Variant1},",
-			"\t${3:Variant2}",
-			"}"
-		],
-		"description": "Define an enum"
-	},
-	"Enum with Values": {
-		"prefix": "enumval",
-		"body": [
-			"enum ${1:EnumName} {",
-			"\t${2:Variant1}(${3:type}),",
-			"\t${4:Variant2}(${5:type})",
-			"}"
-		],
-		"description": "Enum with associated values"
-	},
-	"Trait Definition": {
-		"prefix": "trait",
-		"body": [
-			"trait ${1:TraitName} {",
-			"\tfunc ${2:method}() -> ${3:returnType};",
-			"}"
-		],
-		"description": "Define a trait"
-	},
-	"Trait Implementation": {
-		"prefix": "traitmpl",
-		"body": [
-			"impl ${1:TraitName} for ${2:StructName} {",
-			"\tfunc ${3:method}() -> ${4:returnType} {",
-			"\t\t${0}",
-			"\t}",
-			"}"
-		],
-		"description": "Implement a trait for a struct"
-	},
-	"Lambda Function": {
-		"prefix": "lambda",
-		"body": "func(${1:params}) { ${0:return} }",
-		"description": "Lambda/anonymous function"
-	},
-	"Try-Catch": {
-		"prefix": "trycatch",
-		"body": [
-			"try {",
-			"\t${1}",
-			"} catch ${2:error} {",
-			"\t${0}",
-			"}"
-		],
-		"description": "Try-catch block"
-	},
-	"Result Type Function": {
-		"prefix": "funcresult",
-		"body": [
-			"func ${1:functionName}(${2:params}) -> Result<${3:T}, ${4:E}> {",
-			"\t${0}",
-			"}"
-		],
-		"description": "Function returning Result type"
-	},
-	"Option Type Function": {
-		"prefix": "funcoption",
-		"body": [
-			"func ${1:functionName}(${2:params}) -> Option<${3:T}> {",
-			"\t${0}",
-			"}"
-		],
-		"description": "Function returning Option type"
-	},
-	"Let Variable": {
-		"prefix": "let",
-		"body": "let ${1:varName} = ${0:value}",
-		"description": "Define a variable"
-	},
-	"Const Variable": {
-		"prefix": "const",
-		"body": "const ${1:constName} = ${0:value}",
-		"description": "Define a constant"
-	},
-	"Type Alias": {
-		"prefix": "typealias",
-		"body": "type ${1:TypeName} = ${0:ExistingType}",
-		"description": "Create a type alias"
-	},
-	"Import Module": {
-		"prefix": "import",
-		"body": "import \"${1:module}\" as ${2:alias}",
-		"description": "Import a module"
-	},
-	"Import Items": {
-		"prefix": "importfrom",
-		"body": "import ${1:Name} from \"${2:module}\"",
-		"description": "Import an item from a module"
-	},
-	"Export": {
-		"prefix": "export",
-		"body": "export ${1:Name}",
-		"description": "Export an item"
-	},
-	"Array Map": {
-		"prefix": "map",
-		"body": "map(${1:array}, func(${2:x}) { ${0} })",
-		"description": "Map over array"
-	},
-	"Array Filter": {
-		"prefix": "filter",
-		"body": "filter(${1:array}, func(${2:x}) { ${0} })",
-		"description": "Filter array"
-	},
-	"Array Reduce": {
-		"prefix": "reduce",
-		"body": "reduce(${1:array}, ${2:initial}, func(${3:acc}, ${4:x}) { ${0} })",
-		"description": "Reduce array"
-	},
-	"Destructuring": {
-		"prefix": "destruct",
-		"body": "let (${1:a}, ${2:b}) = ${0:tuple}",
-		"description": "Destructure tuple"
-	},
-	"Print": {
-		"prefix": "print",
-		"body": "print(${0})",
-		"description": "Print to console"
-	},
-	"Print Line": {
-		"prefix": "println",
-		"body": "print(\"${0}\")",
-		"description": "Print line to console"
-	},
-	"Macro Invocation": {
-		"prefix": "macro",
-		"body": "${1:macroName}!(${0:args})",
-		"description": "Invoke a macro"
-	},
-	"Attribute": {
-		"prefix": "attr",
-		"body": "#[${1:attributeName}]",
-		"description": "Apply attribute"
-	},
-	"Closure": {
-		"prefix": "closure",
-		"body": [
-			"let ${1:name} = func(${2:params}) {",
-			"\t${0}",
-			"}"
-		],
-		"description": "Define a closure"
-	},
-	"Higher-Order Function": {
-		"prefix": "hof",
-		"body": [
-			"func ${1:name}(f: (${2:T}) -> ${3:U}, ${4:value}: ${2:T}) -> ${3:U} {",
-			"\treturn f(${4:value})",
-			"}"
-		],
-		"description": "Higher-order function template"
-	},
-	"Throw": {
-		"prefix": "throw",
-		"body": "throw ${1:error}",
-		"description": "Throw an error"
-	},
-	"Defer": {
-		"prefix": "defer",
-		"body": [
-			"defer {",
-			"\t${0}",
-			"}"
-		],
-		"description": "Defer execution until function exit"
-	}
+  "Function": {
+    "prefix": "fn",
+    "body": [
+      "fn ${1:name}(${2:param}: ${3:int}) -> ${4:int} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Define a function"
+  },
+  "Expression Function": {
+    "prefix": "fnexpr",
+    "body": "fn ${1:name}(${2:param}: ${3:int}) -> ${4:int} => ${0:param}",
+    "description": "Define a one-line function"
+  },
+  "Public Function": {
+    "prefix": "pubfn",
+    "body": [
+      "pub fn ${1:name}(${2:param}: ${3:int}) -> ${4:int} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Define a public function"
+  },
+  "Generic Function": {
+    "prefix": "fng",
+    "body": [
+      "fn ${1:name}<${2:T}>(${3:items}: [${2:T}]) -> ${2:T} {",
+      "\treturn ${3:items}[0]",
+      "}"
+    ],
+    "description": "Define a generic function"
+  },
+  "Class": {
+    "prefix": "class",
+    "body": [
+      "class ${1:Name} {",
+      "\t${2:field}: ${3:string}",
+      "",
+      "\tfn ${4:method}() -> ${5:string} => ${0}",
+      "}"
+    ],
+    "description": "Define a class with a method"
+  },
+  "Class with Constructor Fields": {
+    "prefix": "classfull",
+    "body": [
+      "class ${1:Name} {",
+      "\t${2:name}: ${3:string}",
+      "\t${4:count}: ${5:int} = 0",
+      "",
+      "\tfn ${6:summary}() -> string => ${2} + \" has \" + string(${4})",
+      "}",
+      "",
+      "${7:value} = ${1:Name}(${2:name}: \"${8:Asha}\")"
+    ],
+    "description": "Define a class and construct an instance"
+  },
+  "Interface": {
+    "prefix": "interface",
+    "body": [
+      "interface ${1:Name} {",
+      "\tfn ${2:method}() -> ${3:string}",
+      "}"
+    ],
+    "description": "Define an interface"
+  },
+  "Class Implements Interface": {
+    "prefix": "implements",
+    "body": [
+      "class ${1:Name} implements ${2:Greeter} {",
+      "\t${3:name}: string",
+      "",
+      "\tfn ${4:greet}() -> ${5:string} => \"hi \" + ${3:name}",
+      "}"
+    ],
+    "description": "Define a class that implements an interface"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Name} {",
+      "\t${2:First},",
+      "\t${3:Second}",
+      "}"
+    ],
+    "description": "Define a tag-only enum"
+  },
+  "Enum with Payload": {
+    "prefix": "enumpayload",
+    "body": [
+      "enum ${1:Shape} {",
+      "\t${2:Circle}(radius: float),",
+      "\t${3:Rect}(w: float, h: float)",
+      "}"
+    ],
+    "description": "Define an enum whose variants carry fields"
+  },
+  "Match": {
+    "prefix": "match",
+    "body": [
+      "match ${1:value} {",
+      "\t${2:Pattern} => ${3:print(\"one\")}",
+      "\t_ => ${0:print(\"other\")}",
+      "}"
+    ],
+    "description": "Match a value with a default arm"
+  },
+  "If": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "If statement"
+  },
+  "If Else": {
+    "prefix": "ifelse",
+    "body": [
+      "if ${1:condition} {",
+      "\t${2}",
+      "} else {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "If-else statement"
+  },
+  "While": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "For Range": {
+    "prefix": "for",
+    "body": [
+      "for ${1:i} in 0..${2:10} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "For loop over a range"
+  },
+  "For In": {
+    "prefix": "forin",
+    "body": [
+      "for ${1:item} in ${2:items} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "For loop over a list or map"
+  },
+  "Try Catch Finally": {
+    "prefix": "trycatch",
+    "body": [
+      "try {",
+      "\t${1}",
+      "} catch ${2:e} {",
+      "\t${3:print(${2:e}.message)}",
+      "} finally {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Try, catch and finally block"
+  },
+  "Throw": {
+    "prefix": "throw",
+    "body": "throw ${1:Error(message: \"${2:failure}\", code: ${3:500})}",
+    "description": "Throw an error"
+  },
+  "Const": {
+    "prefix": "const",
+    "body": "const ${1:NAME} = ${0:value}",
+    "description": "Define a constant"
+  },
+  "Variable": {
+    "prefix": "var",
+    "body": "${1:name}: ${2:int} = ${0:0}",
+    "description": "Declare a typed variable"
+  },
+  "Inferred Variable": {
+    "prefix": "varinfer",
+    "body": "${1:name} = ${0:value}",
+    "description": "Declare a variable with an inferred type"
+  },
+  "Optional": {
+    "prefix": "optional",
+    "body": "${1:value}: ${2:string}? = none",
+    "description": "Declare an optional value"
+  },
+  "List": {
+    "prefix": "list",
+    "body": "${1:items}: [${2:int}] = [${0}]",
+    "description": "Declare a list"
+  },
+  "Map": {
+    "prefix": "map",
+    "body": "${1:scores}: {string: ${2:int}} = {${0}}",
+    "description": "Declare a map"
+  },
+  "Print": {
+    "prefix": "print",
+    "body": "print(${0})",
+    "description": "Print to standard output"
+  },
+  "Print Interpolated": {
+    "prefix": "println",
+    "body": "print(\"${1:hello} \" + ${0:name})",
+    "description": "Print an interpolated string"
+  },
+  "Import": {
+    "prefix": "import",
+    "body": "import \"${1:path}\" as ${2:alias}",
+    "description": "Import a module with an alias"
+  },
+  "From Import": {
+    "prefix": "fromimport",
+    "body": "from \"${1:path}\" import ${2:name}",
+    "description": "Import a name from a module"
+  },
+  "Test Block": {
+    "prefix": "test",
+    "body": [
+      "test \"${1:what it does}\" {",
+      "\t${2:assert(${3:true})}",
+      "}"
+    ],
+    "description": "Define a test block"
+  },
+  "Spawn Task": {
+    "prefix": "spawn",
+    "body": "${1:t} = spawn ${2:work}(${3:args})",
+    "description": "Start a task"
+  },
+  "Await Task": {
+    "prefix": "await",
+    "body": "${1:result} = await ${2:t}",
+    "description": "Wait for a task result"
+  },
+  "Channel": {
+    "prefix": "channel",
+    "body": "${1:jobs}: Channel<${2:int}> = channel()",
+    "description": "Create a channel"
+  },
+  "Send": {
+    "prefix": "send",
+    "body": "send(${1:jobs}, ${0:value})",
+    "description": "Send a value on a channel"
+  },
+  "Receive": {
+    "prefix": "recv",
+    "body": "${1:value} = recv(${0:jobs})",
+    "description": "Receive a value from a channel"
+  },
+  "Close Channel": {
+    "prefix": "close",
+    "body": "close(${1:jobs})",
+    "description": "Close a channel"
+  },
+  "Closure": {
+    "prefix": "closure",
+    "body": "|${1:x}: ${2:int}| ${0:x + 1}",
+    "description": "Define a closure"
+  },
+  "List Map": {
+    "prefix": "listmap",
+    "body": "${1:items}.map(|${2:x}: ${3:int}| ${0:x * 2})",
+    "description": "Map over a list"
+  },
+  "List Filter": {
+    "prefix": "listfilter",
+    "body": "${1:items}.filter(|${2:x}: ${3:int}| ${0:x % 2 == 1})",
+    "description": "Filter a list"
+  },
+  "Assert": {
+    "prefix": "assert",
+    "body": "assert(${0:condition})",
+    "description": "Assert a condition"
+  }
 }

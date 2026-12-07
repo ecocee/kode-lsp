@@ -3,16 +3,14 @@
   "name": "Kode",
   "scopeName": "source.kode",
   "patterns": [
-    { "include": "#strings" },
-    { "include": "#attributes" },
     { "include": "#comments" },
+    { "include": "#strings" },
     { "include": "#numbers" },
     { "include": "#imports" },
-    { "include": "#structs-and-enums" },
+    { "include": "#declarations" },
     { "include": "#keywords" },
     { "include": "#types" },
     { "include": "#functions" },
-    { "include": "#generics" },
     { "include": "#constants" },
     { "include": "#operators" },
     { "include": "#punctuation" }
@@ -28,27 +26,6 @@
           "name": "comment.block.kode",
           "begin": "/\\*",
           "end": "\\*/"
-        },
-        {
-          "name": "comment.line.documentation.kode",
-          "match": "///.*$"
-        },
-        {
-          "name": "comment.block.documentation.kode",
-          "begin": "/\\*\\*",
-          "end": "\\*/"
-        }
-      ]
-    },
-    "attributes": {
-      "patterns": [
-        {
-          "name": "meta.attribute.kode",
-          "match": "#\\[\\s*([a-zA-Z_][a-zA-Z0-9_]*)(?:\\s*\\([^)]*\\))?\\s*\\]"
-        },
-        {
-          "name": "meta.decorator.kode",
-          "match": "@[a-zA-Z_][a-zA-Z0-9_]*"
         }
       ]
     },
@@ -61,57 +38,18 @@
           "patterns": [
             {
               "name": "constant.character.escape.kode",
-              "match": "\\\\[\"nrtbfv0xX}]"
-            },
-            {
-              "name": "constant.character.escape.hex.kode",
-              "match": "\\\\[xX][0-9a-fA-F]{2}"
-            },
-            {
-              "name": "constant.character.escape.unicode.kode",
-              "match": "\\\\u\\{[0-9a-fA-F]+\\}"
+              "match": "\\\\[\"nrt0\\\\$]"
             },
             {
               "name": "variable.interpolation.kode",
               "begin": "\\$\\{",
               "end": "\\}",
               "patterns": [
+                { "include": "#strings" },
                 { "include": "#operators" },
                 { "include": "#keywords" },
                 { "include": "#numbers" },
-                { "include": "#punctuation" }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "string.quoted.single.kode",
-          "begin": "'",
-          "end": "'",
-          "patterns": [
-            {
-              "name": "constant.character.escape.kode",
-              "match": "\\\\['\"rtnbfv0xX}]"
-            }
-          ]
-        },
-        {
-          "name": "string.template.kode",
-          "begin": "`",
-          "end": "`",
-          "patterns": [
-            {
-              "name": "constant.character.escape.kode",
-              "match": "\\\\[`$]"
-            },
-            {
-              "name": "variable.interpolation.kode",
-              "begin": "\\$\\{",
-              "end": "\\}",
-              "patterns": [
-                { "include": "#operators" },
-                { "include": "#keywords" },
-                { "include": "#numbers" },
+                { "include": "#functions" },
                 { "include": "#punctuation" }
               ]
             }
@@ -119,23 +57,47 @@
         }
       ]
     },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.kode",
+          "match": "\\b0[xX][0-9a-fA-F_]+\\b"
+        },
+        {
+          "name": "constant.numeric.binary.kode",
+          "match": "\\b0[bB][01_]+\\b"
+        },
+        {
+          "name": "constant.numeric.octal.kode",
+          "match": "\\b0[oO][0-7_]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.kode",
+          "match": "\\b[0-9][0-9_]*\\.[0-9][0-9_]*(?:[eE][+-]?[0-9]+)?\\b|\\b[0-9][0-9_]*[eE][+-]?[0-9]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.kode",
+          "match": "\\b[0-9][0-9_]*\\b"
+        }
+      ]
+    },
     "imports": {
       "patterns": [
         {
-          "begin": "(?i)\\b(import)\\b\\s+",
+          "name": "meta.import.kode",
+          "begin": "\\b(import)\\b\\s+",
           "beginCaptures": {
             "1": { "name": "keyword.declaration.import.kode" }
           },
           "end": "$",
-          "contentName": "entity.name.import.kode",
           "patterns": [
             {
               "name": "entity.name.import.path.kode",
-              "match": "\"([^\"\\n]+)\""
+              "match": "\"[^\"\\n]+\""
             },
             {
               "name": "keyword.declaration.kode",
-              "match": "\\b( as |from|pub|priv)\\b"
+              "match": "\\bas\\b"
             },
             {
               "name": "entity.name.import.alias.kode",
@@ -144,64 +106,78 @@
           ]
         },
         {
-          "begin": "(?i)\\b(export)\\b\\s+",
+          "name": "meta.import.from.kode",
+          "begin": "\\b(from)\\b\\s+",
           "beginCaptures": {
-            "1": { "name": "keyword.declaration.export.kode" }
+            "1": { "name": "keyword.declaration.import.kode" }
           },
           "end": "$",
           "patterns": [
             {
-              "name": "keyword.declaration.kode",
-              "match": "\\b( pub |priv )\\b"
+              "name": "entity.name.import.path.kode",
+              "match": "\"[^\"\\n]+\""
             },
             {
-              "name": "entity.name.export.kode",
+              "name": "keyword.declaration.kode",
+              "match": "\\bimport\\b"
+            },
+            {
+              "name": "entity.name.import.kode",
               "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
             }
           ]
-        },
-        {
-          "name": "entity.name.import.module.kode",
-          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)*\\b"
         }
       ]
     },
-    "structs-and-enums": {
+    "declarations": {
       "patterns": [
         {
-          "name": "meta.struct.kode",
-          "begin": "(?i)\\b(struct)\\s+",
+          "name": "meta.class.kode",
+          "begin": "\\b(class)\\s+",
           "beginCaptures": {
-            "1": { "name": "storage.type.struct.kode" }
+            "1": { "name": "storage.type.class.kode" }
           },
-          "end": "\\{",
-          "endCaptures": {
-            "0": { "name": "punctuation.definition.block.begin.kode" }
-          },
-          "contentName": "entity.name.type.struct.kode",
+          "end": "(?=\\{|$)",
           "patterns": [
             {
-              "name": "entity.name.type.struct.kode",
-              "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
-            }
+              "name": "entity.name.type.class.kode",
+              "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+            },
+            {
+              "name": "keyword.other.implements.kode",
+              "match": "\\bimplements\\b"
+            },
+            { "include": "#generics" }
+          ]
+        },
+        {
+          "name": "meta.interface.kode",
+          "begin": "\\b(interface)\\s+",
+          "beginCaptures": {
+            "1": { "name": "storage.type.interface.kode" }
+          },
+          "end": "(?=\\{|$)",
+          "patterns": [
+            {
+              "name": "entity.name.type.interface.kode",
+              "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+            },
+            { "include": "#generics" }
           ]
         },
         {
           "name": "meta.enum.kode",
-          "begin": "(?i)\\b(enum)\\s+",
+          "begin": "\\b(enum)\\s+",
           "beginCaptures": {
             "1": { "name": "storage.type.enum.kode" }
           },
-          "end": "\\{",
-          "endCaptures": {
-            "0": { "name": "punctuation.definition.block.begin.kode" }
-          },
-          "contentName": "entity.name.type.enum.kode",
+          "end": "(?=\\{|$)",
           "patterns": [
             {
               "name": "entity.name.type.enum.kode",
-              "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
-            }
+              "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+            },
+            { "include": "#generics" }
           ]
         }
       ]
@@ -210,11 +186,11 @@
       "patterns": [
         {
           "name": "keyword.control.conditional.kode",
-          "match": "\\b(if|else if|else|match|yield)\\b"
+          "match": "\\b(if|else|match)\\b"
         },
         {
           "name": "keyword.control.iteration.kode",
-          "match": "\\b(while|for|do|break|continue)\\b"
+          "match": "\\b(while|for|in|break|continue)\\b"
         },
         {
           "name": "keyword.control.return.kode",
@@ -222,31 +198,27 @@
         },
         {
           "name": "keyword.declaration.kode",
-          "match": "\\b(func|let|const|struct|enum|trait|impl|pub|priv|internal|protected)\\b"
-        },
-        {
-          "name": "keyword.declaration.import.kode",
-          "match": "\\bimport\\b"
-        },
-        {
-          "name": "keyword.declaration.export.kode",
-          "match": "\\bexport\\b"
-        },
-        {
-          "name": "keyword.operator.type.kode",
-          "match": "\\b(type|alias|typeof|as|is|in)\\b"
+          "match": "\\b(fn|const|class|interface|enum|pub|implements)\\b"
         },
         {
           "name": "keyword.exception.kode",
-          "match": "\\b(try|catch|throw|finally|panic)\\b"
+          "match": "\\b(throw|try|catch|finally)\\b"
         },
         {
-          "name": "keyword.other.kode",
-          "match": "\\b(this|super|new|delete|sizeof|alignof|self)\\b"
+          "name": "keyword.other.task.kode",
+          "match": "\\b(spawn|await|test)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.kode",
+          "match": "\\b(and|or|not)\\b"
         },
         {
           "name": "constant.language.kode",
-          "match": "\\b(true|false|null|void|undefined)\\b"
+          "match": "\\b(true|false|none)\\b"
+        },
+        {
+          "name": "keyword.declaration.import.kode",
+          "match": "\\b(import|from|as)\\b"
         }
       ]
     },
@@ -254,54 +226,42 @@
       "patterns": [
         {
           "name": "storage.type.primitive.kode",
-          "match": "\\b(int|i8|i16|i32|i64|uint|u8|u16|u32|u64|float|f32|f64|bool|string|char|byte|any|usize|isize)\\b"
+          "match": "\\b(int|float|bool|string|bytes)\\b"
         },
         {
-          "name": "storage.type.kode",
-          "match": "\\b(void|never)\\b"
+          "name": "support.type.kode",
+          "match": "\\b(Task|Channel|Error|Request|Response|Router)\\b"
         },
         {
           "name": "entity.name.type.kode",
           "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
-        },
-        {
-          "name": "storage.modifier.kode",
-          "match": "\\b(mut|ref|ptr)\\b"
-        },
-        {
-          "name": "keyword.operator.type.kode",
-          "match": "\\bptr\\b"
         }
       ]
     },
     "functions": {
       "patterns": [
         {
-          "name": "entity.name.function.kode",
-          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\s*(?=\\()"
-        },
-        {
-          "name": "entity.name.method.kode",
-          "match": "\\.[a-zA-Z_][a-zA-Z0-9_]*\\s*(?=\\()"
-        },
-        {
-          "name": "entity.name.macro.kode",
-          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\!"
-        },
-        {
           "name": "meta.function.kode",
-          "begin": "\\b(func)\\b\\s+",
+          "begin": "\\b(fn)\\s+",
           "beginCaptures": {
             "1": { "name": "storage.type.function.kode" }
           },
-          "end": "\\{",
-          "endCaptures": {
-            "0": { "name": "punctuation.definition.block.begin.kode" }
-          },
-          "contentName": "meta.function.body.kode",
+          "end": "(?=\\{|=>|$)",
           "patterns": [
+            {
+              "name": "entity.name.function.kode",
+              "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
+            },
             { "include": "#generics" }
           ]
+        },
+        {
+          "name": "entity.name.function.call.kode",
+          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*(?=\\s*\\()"
+        },
+        {
+          "name": "entity.name.method.kode",
+          "match": "\\.[a-zA-Z_][a-zA-Z0-9_]*(?=\\s*\\()"
         }
       ]
     },
@@ -319,16 +279,10 @@
           },
           "patterns": [
             { "include": "#generics" },
-            {
-              "name": "keyword.operator.generic.kode",
-              "match": ","
-            },
-            { "include": "#operators" },
             { "include": "#types" },
-            { "include": "#constants" },
             {
               "name": "entity.name.type.parameter.kode",
-              "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
+              "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
             }
           ]
         }
@@ -337,16 +291,8 @@
     "constants": {
       "patterns": [
         {
-          "name": "constant.language.kode",
-          "match": "\\b(true|false|null|void|undefined)\\b"
-        },
-        {
-          "name": "variable.language.kode",
-          "match": "\\b(this|super|Self)\\b"
-        },
-        {
-          "name": "constant.other.result.kode",
-          "match": "\\b(Result|Option|Some|None|Ok|Err)\\b"
+          "name": "variable.language.self.kode",
+          "match": "\\b(this|self)\\b"
         }
       ]
     },
@@ -354,51 +300,31 @@
       "patterns": [
         {
           "name": "keyword.operator.range.kode",
-          "match": "\\.\\.|\\.\\.="
+          "match": "\\.\\.=?|\\?"
         },
         {
           "name": "keyword.operator.arrow.kode",
-          "match": "->|<-"
+          "match": "->|=>"
         },
         {
-          "name": "keyword.operator.arrow.return.kode",
-          "match": "=>"
-        },
-        {
-          "name": "keyword.operator.scope.kode",
-          "match": "::"
-        },
-        {
-          "name": "keyword.operator.arithmetic.kode",
-          "match": "[+\\-*/%]"
-        },
-        {
-          "name": "keyword.operator.increment.kode",
-          "match": "\\+\\+|\\-\\-"
+          "name": "keyword.operator.nullish.kode",
+          "match": "\\?\\?|\\?\\."
         },
         {
           "name": "keyword.operator.comparison.kode",
           "match": "==|!=|<=|>=|<|>"
         },
         {
-          "name": "keyword.operator.logical.kode",
-          "match": "&&|\\|\\||!|\\b(and|or|not)\\b"
-        },
-        {
-          "name": "keyword.operator.bitwise.kode",
-          "match": "&|\\||\\^|~|<<|>>"
-        },
-        {
           "name": "keyword.operator.assignment.kode",
-          "match": "=|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|<<=|>>="
+          "match": "\\+=|-=|\\*=|/=|%=|="
         },
         {
-          "name": "keyword.operator.ternary.kode",
-          "match": "\\?\\s|\\s\\:"
+          "name": "keyword.operator.arithmetic.kode",
+          "match": "[+\\-*/%]"
         },
         {
-          "name": "keyword.operator.pointer.kode",
-          "match": "&|\\*|\\?"
+          "name": "keyword.operator.logical.kode",
+          "match": "!"
         }
       ]
     },
@@ -406,7 +332,7 @@
       "patterns": [
         {
           "name": "punctuation.separator.kode",
-          "match": "[;,]"
+          "match": "[,]"
         },
         {
           "name": "punctuation.bracket.kode",
@@ -415,6 +341,10 @@
         {
           "name": "punctuation.accessor.kode",
           "match": "\\."
+        },
+        {
+          "name": "punctuation.separator.colon.kode",
+          "match": ":"
         }
       ]
     }

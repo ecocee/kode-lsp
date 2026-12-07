@@ -1,402 +1,280 @@
 # Kode Language Support for VS Code
 
-Professional, modern language support for the **Kode programming language** - a contemporary, expressive systems programming language with advanced features.
+Syntax highlighting, snippets, bracket matching, folding and smart indentation
+for the [Kode programming language](https://github.com/ecocee/Kode) — a small,
+statically typed language that compiles to one native binary.
 
-## ✨ Features
+This extension is **editor support only**. The compiler and the language server
+are part of the Kode repository; install `kode` with the one-line setup and run
+`kode lsp` if you want diagnostics and completion in an editor that speaks LSP.
+See [Editors and the LSP](https://github.com/ecocee/Kode/blob/main/docs/editors.md).
 
-### 🎨 Advanced Syntax Highlighting
+## Features
 
-**Modern Language Constructs:**
-- ✅ Generics with type parameters: `Container<T>`
-- ✅ Async/await for concurrent programming
-- ✅ Result and Option types for error handling
-- ✅ Attributes and decorators: `#[attr]`, `@decorator`
-- ✅ Macros with `!` operator: `println!()`
-- ✅ Module paths with `::` syntax
-- ✅ Operator varieties: `->`, `=>`, `<-`, `..`, `..=`
-- ✅ Comprehensive type system including all numeric suffixes
+- Syntax highlighting for the whole language: `fn`, `class`, `interface`,
+  `enum`, `match`, optionals (`T?`), errors (`throw` / `try` / `catch` /
+  `finally`), generics, tasks and channels.
+- Snippets for functions, classes, interfaces, enums, control flow, imports,
+  error handling, tasks, channels and common collection operations.
+- Bracket matching and auto-closing for `()`, `[]` and `{}`.
+- Smart indentation for blocks and `match` arms.
+- Code folding for `//region` markers and block comments.
+- A dark “Kode Style” theme and file icons for `.kode` files.
 
-**Complete Keyword Support:**
-- Control flow: `if`, `else`, `while`, `for`, `do`, `match`, `yield`
-- Declarations: `func`, `let`, `const`, `struct`, `enum`, `trait`, `impl`
-- Async/Concurrency: `async`, `await`, `defer`, `spawn`, `send`, `receive`
-- Access modifiers: `pub`, `priv`, `internal`, `protected`
-- Type system: `type`, `alias`, `typeof`, `where`
-- And 40+ more keywords
+There is no formatter provider in this extension. Format with the compiler:
 
-**String Handling:**
-- Standard strings: `"Hello, World!"`
-- Single quotes: `'c'`
-- Template strings: `` `template` ``
-- String interpolation: `"Hello, ${name}!"`
-- Regex strings: `r"pattern"`
-
-**Comment Types:**
-- Line comments: `// comment`
-- Block comments: `/* comment */`
-- Documentation comments: `/// doc comment`
-
-**Numeric Literals:**
-- Decimals: `42`, `3.14`
-- Hexadecimal: `0xFF`
-- Binary: `0b1010`
-- Octal: `0o755`
-- Type suffixes: `42u32`, `3.14f64`
-
-### 📝 60+ Code Snippets
-
-**Modern Feature Snippets:**
-| Prefix | Template | Usage |
-|--------|----------|-------|
-| `funcg` | Generic function | Parametric functions |
-| `funcasync` | Async function | Concurrent operations |
-| `structg` | Generic struct | Parametric types |
-| `enumval` | Enum with values | Associated types |
-| `traitmpl` | Trait implementation | Polymorphism |
-| `funcresult` | Result-returning func | Error handling |
-| `funcoption` | Option-returning func | Optional values |
-| `matchguard` | Match with guards | Conditional patterns |
-| `destructpat` | Destructuring pattern | Pattern matching |
-| `letmut` | Mutable variable | Mutable binding |
-| `typealias` | Type alias | Type definitions |
-| `closure` | Closure definition | Higher-order functions |
-| `hof` | Higher-order function | Function composition |
-| `funcresult` | Result type template | Error handling |
-| `select` | Channel select | Concurrent selection |
-| `mutex` | Mutex operations | Thread safety |
-| `defer` | Defer statement | Resource cleanup |
-| `await` | Await expression | Async/await |
-| `macro` | Macro invocation | Metaprogramming |
-| `attr` | Attribute | Apply attribute |
-
-Plus 40+ additional snippets for all language features!
-
-### 🔧 Smart Language Configuration
-
-- **Auto-closing pairs**: Brackets, quotes, angle brackets
-- **Bracket matching**: Navigate and select matching pairs
-- **Smart indentation**: Automatic indentation for blocks and async code
-- **Code folding**: Collapse/expand `//region` blocks
-- **Multi-line support**: Proper formatting for block comments
-- **Word recognition**: Accurate identifier handling
-
-### 🎯 Modern Language Features
-
-**Type System:**
-- Statically-typed with inference
-- Generics: `Container<T, U>`
-- Type parameters and constraints
-- Primitive types: int, i8-i64, uint, u8-u64, float, f32, f64, bool, string, char, byte
-- Complex types: arrays, tuples, structs, enums, traits
-
-**Advanced Control Flow:**
-- Pattern matching with guards
-- Destructuring assignments
-- Multiple return values
-- Match expressions as values
-
-**Error Handling:**
-- Result types: `Result<T, E>`
-- Option types: `Option<T>`
-- Try-catch blocks
-- Error propagation
-
-**Concurrency:**
-- Goroutines with `spawn`
-- Channels for communication
-- Select statements
-- Mutex synchronization
-- Defer for cleanup
-
-**Functional Features:**
-- First-class functions
-- Closures and lambdas
-- Higher-order functions
-- Map, filter, reduce
-- Composition patterns
-
-**Modern Syntax:**
-- Async/await support
-- Macros and code generation
-- Attributes and decorators
-- Module system
-- Visibility modifiers
-
-## 📥 Installation
-
-### From VS Code Marketplace
-1. Open VS Code Extension Marketplace
-2. Search for "Kode Language"
-3. Click Install
-
-### Manual Installation
 ```bash
-# Clone or download the extension
-git clone https://github.com/ecocee/kode-vscode
-# Copy to extensions folder
-cp -r kode-vscode ~/.vscode/extensions/
-# Restart VS Code
+kode fmt .
 ```
 
-## 🚀 Quick Start
+## Install
 
-### Create a Kode File
+### From the VS Code Marketplace
+
+1. Open the Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+2. Search for **Kode**.
+3. Install and reload the window.
+
+### From a VSIX
+
 ```bash
-# Create new file
-touch app.kode
+code --install-extension kode-0.1.6.vsix
 ```
 
-### Hello World
+### From this folder (development)
+
+```bash
+npm install
+npx vsce package
+code --install-extension kode-0.1.6.vsix
+```
+
+## Quick start
+
+Create `hello.kode`:
+
 ```kode
-func main() {
-    let name = "World"
-    print("Hello, ${name}!")
+fn greet(name: string) {
+    print("hello, ${name}!")
+}
+
+greet("world")
+```
+
+Run it with the Kode compiler:
+
+```console
+$ kode run hello.kode
+hello, world
+```
+
+A Kode program starts at its top-level code. There is no `fn main()`.
+
+## The language in one screen
+
+### Variables and constants
+
+```kode
+const GREETING = "Hello"
+
+count: int = 3
+ratio = 0.5              # inferred float
+name = "Asha"            # inferred string
+items: [int] = []        # an empty list needs a type
+scores = {"asha": 90}    # {string: T}
+```
+
+`int` is 64-bit signed. There are no `i32`, `u8` or numeric suffixes, and
+numbers do not convert implicitly: use `int(x)` or `float(x)`.
+
+### Functions
+
+```kode
+fn add(a: int, b: int) -> int {
+    return a + b
+}
+
+fn double(n: int) -> int => n * 2
+
+print(add(2, 3))
+```
+
+Parameters have types, the return type follows `->`, and `=>` gives a
+one-line body. Every parameter needs a type and there are no default values.
+Named arguments work at call sites: `add(a: 2, b: 3)`.
+
+### Classes and interfaces
+
+```kode
+interface Greeter {
+    fn greet() -> string
+}
+
+class User implements Greeter {
+    name: string
+    tags: [string] = []
+
+    fn greet() -> string => "hi ${name}"
+}
+
+u = User(name: "Asha")
+print(u.greet())
+```
+
+Classes are reference types and there is no inheritance. A field without a
+default must be passed to the constructor.
+
+### Enums and match
+
+```kode
+enum Color { Red, Green, Blue }
+
+c = Color.Green
+match c {
+    Color.Red => print("red")
+    Color.Green => print("green")
+    _ => print("other")
 }
 ```
 
-### Generic Function
+`match` is a statement. It must cover every case or end with `_ =>`.
+
+### Optionals
+
 ```kode
-func first<T>(arr: [T]) -> Option<T> {
-    if (len(arr) > 0) {
-        return Option.Some(arr[0])
+nickname: string? = none
+print(nickname ?? "anonymous")
+
+if nickname != none {
+    print(nickname)      # narrowed to string here
+}
+```
+
+### Errors
+
+```kode
+try {
+    throw Error(message: "the disk is full", code: 507)
+} catch e {
+    print(e.message, e.code)
+} finally {
+    print("cleanup")
+}
+```
+
+`Error` is a built-in class with `message: string` and `code: int = 0`.
+`assert(cond)` throws an error when the condition is false.
+
+### Tasks and channels
+
+```kode
+jobs: Channel<int> = channel()
+
+fn produce(out: Channel<int>) {
+    for i in 0..3 {
+        send(out, i)
     }
-    return Option.None
+    close(out)
 }
+
+t = spawn produce(jobs)
+for i in 0..3 {
+    print(recv(jobs))
+}
+await t
 ```
 
-### Async Operations
+`spawn` runs one of your functions on its own thread, `await` waits for the
+result, and channels carry values between tasks.
+
+### Imports
+
 ```kode
-async func fetchData() -> Result<string, Error> {
-    let response = await fetchFromServer("https://api.example.com")
-    return Result.Success(response)
-}
+import "lib/util" as util
+from "lib/words" import shout
+
+print(util.area(2.0))
+print(shout("hello"))
 ```
 
-### Pattern Matching
-```kode
-match (result) {
-    Result.Success(value) if value > 0 => print("Positive: ${value}"),
-    Result.Success(value) => print("Non-positive: ${value}"),
-    Result.Error(err) => print("Error: ${err}")
-}
-```
+Use `pub` on a declaration to make it visible to another module.
 
-### Concurrency
-```kode
-func main() {
-    let channel = make(Channel<string>)
-    
-    spawn {
-        send(channel, "Hello from worker!")
-    }
-    
-    let msg = receive(channel)
-    print(msg)
-}
-```
+## Snippets
 
-### Generics and Traits
-```kode
-trait Drawable {
-    func draw() -> void
-}
+Type a prefix and press `Ctrl+Space` (or `Cmd+Space` on macOS).
 
-struct Circle<T: Drawable> {
-    shape: T
-}
+| Prefix | What it inserts |
+| --- | --- |
+| `fn` | a function with a return type |
+| `fnexpr` | a one-line function |
+| `pubfn` | a public function |
+| `fng` | a generic function |
+| `class` | a class with a field and method |
+| `classfull` | a class plus a constructor call |
+| `interface` | an interface |
+| `implements` | a class that implements an interface |
+| `enum` | a tag-only enum |
+| `enumpayload` | an enum whose variants carry fields |
+| `match` | a `match` with a default arm |
+| `if`, `ifelse`, `while`, `for`, `forin` | control flow |
+| `trycatch`, `throw` | error handling |
+| `const`, `var`, `varinfer`, `optional` | declarations |
+| `list`, `map` | collection literals |
+| `print`, `println` | output |
+| `import`, `fromimport` | module imports |
+| `test` | a `test` block |
+| `spawn`, `await`, `channel`, `send`, `recv`, `close` | tasks and channels |
+| `closure`, `listmap`, `listfilter` | closures and list methods |
+| `assert` | an assertion |
 
-impl<T: Drawable> Circle<T> {
-    func display() -> void {
-        this.shape.draw()
-    }
-}
-```
+## Settings
 
-## ⌨️ Keyboard Shortcuts
-
-| Action | Shortcut |
-|--------|----------|
-| Show Snippets | `Ctrl+Space` |
-| Format Document | `Shift+Alt+F` |
-| Go to Line | `Ctrl+G` |
-| Toggle Line Comment | `Ctrl+/` |
-| Go to Bracket | `Ctrl+Shift+\` |
-| Find & Replace | `Ctrl+H` |
-
-## 🎨 Supported Features by Category
-
-### ✅ Fully Supported
-- Complete syntax highlighting
-- All 60+ code snippets
-- Smart indentation
-- Bracket matching and auto-closing
-- Generic type highlighting
-- Async/await syntax
-- Pattern matching
-- Error handling (Result/Option)
-- String interpolation
-- Numeric literals (all formats)
-- Comments (all types)
-- Attributes and decorators
-- Macro invocations
-
-### 🔄 Extensible
-- Custom color schemes
-- Additional snippets
-- Language extensions
-
-### 🔮 Planned
-- Language Server Protocol (LSP) for:
-  - Code completion
-  - Go to definition
-  - Hover information
-  - Diagnostics
-- Debugging support
-- Code formatting provider
-- Task provider for Kode compiler
-
-## 📚 Examples
-
-### Working with Result Types
-```kode
-func divide(a: int, b: int) -> Result<int, string> {
-    if (b == 0) {
-        return Result.Error("Division by zero")
-    }
-    return Result.Success(a / b)
-}
-
-func main() {
-    match (divide(10, 2)) {
-        Result.Success(val) => print("Result: ${val}"),
-        Result.Error(msg) => print("Error: ${msg}")
-    }
-}
-```
-
-### Higher-Order Functions with Generics
-```kode
-func map<T, U>(arr: [T], f: (T) -> U) -> [U] {
-    let result: [U] = []
-    for (item in arr) {
-        push(result, f(item))
-    }
-    return result
-}
-
-func main() {
-    let nums = [1, 2, 3, 4, 5]
-    let squared = map(nums, func(x) { return x * x })
-    print(squared)  // [1, 4, 9, 16, 25]
-}
-```
-
-### Struct with Generic Methods
-```kode
-struct Container<T> {
-    value: T
-}
-
-impl<T> Container<T> {
-    func new(val: T) -> Container<T> {
-        return Container { value: val }
-    }
-    
-    func get() -> T { return this.value }
-    func set(val: T) -> void { this.value = val }
-}
-```
-
-## 🔧 Settings & Configuration
-
-### Recommended VS Code Settings
 ```json
 {
-    "[kode]": {
-        "editor.defaultFormatter": "kode-lang.kode",
-        "editor.formatOnSave": true,
-        "editor.tabSize": 4,
-        "editor.insertSpaces": true,
-        "editor.rulers": [80, 120]
-    }
+  "[kode]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  }
 }
 ```
 
-## 📖 Resources
+The compiler is the source of truth for formatting:
 
-- **Kode Language Docs**: [syntax.md](../docs/syntax.md)
-- **Kode Language Wiki**: [wiki.md](../docs/wiki.md)
-- **GitHub Repository**: [github.com/ecocee/kode](https://github.com/ecocee/kode)
-- **Issue Tracker**: [GitHub Issues](https://github.com/ecocee/kode/issues)
+```bash
+kode fmt .
+kode check . --format=json
+```
 
-## 🐛 Troubleshooting
+## Resources
 
-### Syntax highlighting not working
-- Ensure file has `.kode` extension
-- Reload VS Code: `Ctrl+Shift+P` → "Reload Window"
-- Check language is set to "Kode" (bottom right)
+- [Kode repository](https://github.com/ecocee/Kode)
+- [Documentation map](https://github.com/ecocee/Kode/blob/main/docs/README.md)
+- [Cheat sheet](https://github.com/ecocee/Kode/blob/main/docs/cheatsheet.md)
+- [Language specification](https://github.com/ecocee/Kode/tree/main/docs/spec)
+- [Examples](https://github.com/ecocee/Kode/tree/main/examples)
+- [Editor and LSP setup](https://github.com/ecocee/Kode/blob/main/docs/editors.md)
+- [Status and limitations](https://github.com/ecocee/Kode/blob/main/docs/STATUS.md)
 
-### Snippets not showing
-- Press `Ctrl+Space` to trigger suggestions
-- Ensure IntelliSense is enabled in settings
-- Check snippet trigger words in settings
+## Troubleshooting
 
-### Indentation issues
-- Verify `editor.tabSize` setting
-- Set `editor.insertSpaces` to `true`
-- Check `editor.autoIndent` is enabled
+**Highlighting does not start.** Check that the file ends in `.kode`, then run
+“Change Language Mode” and choose **Kode**.
 
-### Generic syntax not highlighting
-- Ensure `<` and `>` are recognized as brackets
-- Reload VS Code if theme was changed
-- Check for conflicts with other extensions
+**Snippets do not appear.** Press `Ctrl+Space` inside a `.kode` file and make
+sure IntelliSense is enabled.
 
-## 🤝 Contributing
+**Indentation looks wrong.** Set `editor.insertSpaces` to `true` and
+`editor.tabSize` to `4`. Kode uses four spaces in the repository’s own code.
 
-Found a bug or want to suggest a feature?
+**I need diagnostics or completion.** Those come from `kode lsp`, not from this
+extension. See the editor setup guide linked above.
 
-1. Check [existing issues](https://github.com/ecocee/kode/issues)
-2. Create a [new issue](https://github.com/ecocee/kode/issues/new)
-3. Submit pull requests welcome!
+## Contributing
 
-## 📄 License
+Issues and pull requests are welcome in the
+[Kode repository](https://github.com/ecocee/Kode/issues). Keep a change small,
+and update this README and `CHANGELOG.md` when behavior changes.
 
-MIT License - See LICENSE file for details
+## License
 
-## 🎉 Release Notes
-
-### Version 0.1.0 (2026-02-27)
-- ✅ Added professional Kode logo and branding
-- ✅ Advanced syntax highlighting for modern features
-- ✅ 60+ code snippets including generics, async/await
-- ✅ Support for attributes, decorators, and macros
-- ✅ Enhanced language configuration
-- ✅ Better generic type support
-- ✅ Improved async/concurrency highlighting
-
-### Version 0.1.0 (2026-02-27)
-- Initial release with comprehensive syntax highlighting
-- 30+ basic snippets
-- Language configuration setup
-
----
-
-**Modern, Fast, Expressive - Build Great Code with Kode! 🚀**
-
-Made with ❤️ for the Kode Programming Language Community
-
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+MIT. See [LICENSE](LICENSE).
