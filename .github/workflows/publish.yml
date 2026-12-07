@@ -1,3 +1,4 @@
+
 name: Kode VS Code Extension Release
 
 on:
@@ -8,11 +9,13 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   publish:
     name: Package and publish
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
@@ -20,7 +23,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -31,6 +34,7 @@ jobs:
         run: |
           tag="${GITHUB_REF_NAME#v}"
           version="$(node -p "require('./package.json').version")"
+
           if [ "$tag" != "$version" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
             exit 1
@@ -39,17 +43,10 @@ jobs:
       - name: Package the extension
         run: |
           version="$(node -p "require('./package.json').version")"
-          npx vsce package --out "kode-$version.vsix"
+          npx @vscode/vsce package --out "kode-$version.vsix"
 
-      - name: Publish to the VS Code Marketplace
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: |
-          if [ -z "$VSCE_PAT" ]; then
-            echo "::error::Missing VSCE_PAT secret. Add an Azure DevOps personal access token with Marketplace > Manage scope."
-            exit 1
-          fi
-          npx vsce publish --packagePath "$(ls kode-*.vsix)" --pat "$VSCE_PAT"
+      - name: Publish to the VS Code Marketplace using Trusted Publishing
+        run: npx @vscode/vsce publish --oidc
 
       - name: Upload the VSIX artifact
         uses: actions/upload-artifact@v4
@@ -63,6 +60,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
-            gh release create "$GITHUB_REF_NAME" --title "Kode $GITHUB_REF_NAME" --generate-notes
-          gh release upload "$GITHUB_REF_NAME" kode-*.vsix --clobber
+          version="$(node -p "require('./package.json').version")"
+
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" \
+              --title "Kode $GITHUB_REF_NAME" \
+              --generate-notes
+
+          gh release upload "$GITHUB_REF_NAME" \
+            "kode-$version.vsix" --clobber
