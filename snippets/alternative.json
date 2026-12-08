@@ -206,10 +206,10 @@
     "body": "print(${0})",
     "description": "Print to standard output"
   },
-  "Print Interpolated": {
-    "prefix": "println",
+  "Print With a Value": {
+    "prefix": "printi",
     "body": "print(\"${1:hello} \" + ${0:name})",
-    "description": "Print an interpolated string"
+    "description": "Print a string built from parts"
   },
   "Import": {
     "prefix": "import",

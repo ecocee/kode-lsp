@@ -4,6 +4,15 @@ All notable changes to the Kode Language Support extension are documented here.
 
 ## [0.1.7] - 2026-12-08
 
+### Fixed
+
+- The `println` snippet prefix suggested a function Kode does not have; it is
+  now `printi`, and its description says what it inserts. The README snippet
+  table matches.
+- `npm test` pointed at a `test/index.js` that did not exist. It now checks the
+  manifest, the paths it declares, the grammar's scopes, the snippets and the
+  other contribution files, so `npm test` works in a fresh clone.
+
 ### Added
 
 - The extension now starts `kode lsp` and speaks LSP, so `.kode` files get the

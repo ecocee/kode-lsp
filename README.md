@@ -225,7 +225,7 @@ Type a prefix and press `Ctrl+Space` (or `Cmd+Space` on macOS).
 | `trycatch`, `throw` | error handling |
 | `const`, `var`, `varinfer`, `optional` | declarations |
 | `list`, `map` | collection literals |
-| `print`, `println` | output |
+| `print`, `printi` | output, and output with a value |
 | `import`, `fromimport` | module imports |
 | `test` | a `test` block |
 | `spawn`, `await`, `channel`, `send`, `recv`, `close` | tasks and channels |
