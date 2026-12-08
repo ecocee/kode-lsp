@@ -2,7 +2,7 @@
   "name": "kode",
   "displayName": "Kode",
   "description": "Language support for the Kode programming language — syntax highlighting, snippets, bracket matching, folding, and smart indentation.",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "publisher": "ecocee",
   "icon": "icons/logo.png",
   "author": {
@@ -18,8 +18,12 @@
     "url": "https://github.com/ecocee/Kode/issues"
   },
   "engines": {
-    "vscode": "^1.75.0"
+    "vscode": "^1.82.0"
   },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:kode"
+  ],
   "categories": [
     "Programming Languages",
     "Snippets"
@@ -36,6 +40,26 @@
     "theme": "dark"
   },
   "contributes": {
+    "configuration": {
+      "title": "Kode",
+      "properties": {
+        "kode.server.path": {
+          "type": "string",
+          "default": "kode",
+          "markdownDescription": "Path to the Kode compiler used for `kode lsp`. Either a command on `PATH`, or a path to the binary. See the [install guide](https://github.com/ecocee/Kode/blob/main/docs/install.md)."
+        },
+        "kode.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Trace the messages between VS Code and the Kode language server."
+        }
+      }
+    },
     "languages": [
       {
         "id": "kode",
@@ -87,5 +111,8 @@
   },
   "devDependencies": {
     "@vscode/vsce": "^4.1.0"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
   }
 }

@@ -4,13 +4,17 @@ Syntax highlighting, snippets, bracket matching, folding and smart indentation
 for the [Kode programming language](https://github.com/ecocee/Kode) — a small,
 statically typed language that compiles to one native binary.
 
-This extension is **editor support only**. The compiler and the language server
-are part of the Kode repository; install `kode` with the one-line setup and run
-`kode lsp` if you want diagnostics and completion in an editor that speaks LSP.
-See [Editors and the LSP](https://github.com/ecocee/Kode/blob/main/docs/editors.md).
+The extension also starts `kode lsp`, the compiler's own language server, so a
+`.kode` file shows the same errors and hints as `kode check`. That half needs
+the `kode` compiler installed ([install guide](https://github.com/ecocee/Kode/blob/main/docs/install.md));
+without it the highlighting, snippets and theme still work, and the extension
+tells you what is missing. See
+[Editors and the LSP](https://github.com/ecocee/Kode/blob/main/docs/editors.md).
 
 ## Features
 
+- Diagnostics, hover, completion, go to definition, references, rename and
+  formatting from `kode lsp`, the compiler's own language server.
 - Syntax highlighting for the whole language: `fn`, `class`, `interface`,
   `enum`, `match`, optionals (`T?`), errors (`throw` / `try` / `catch` /
   `finally`), generics, tasks and channels.
@@ -21,7 +25,8 @@ See [Editors and the LSP](https://github.com/ecocee/Kode/blob/main/docs/editors.
 - Code folding for `//region` markers and block comments.
 - A dark “Kode Style” theme and file icons for `.kode` files.
 
-There is no formatter provider in this extension. Format with the compiler:
+Formatting comes from the language server and runs the same re-indenter as
+`kode fmt`. From a terminal you can still format a whole folder at once:
 
 ```bash
 kode fmt .
@@ -38,7 +43,7 @@ kode fmt .
 ### From a VSIX
 
 ```bash
-code --install-extension kode-0.1.6.vsix
+code --install-extension kode-0.1.7.vsix
 ```
 
 ### From this folder (development)
@@ -46,7 +51,7 @@ code --install-extension kode-0.1.6.vsix
 ```bash
 npm install
 npx vsce package
-code --install-extension kode-0.1.6.vsix
+code --install-extension kode-0.1.7.vsix --force
 ```
 
 ## Quick start
@@ -234,9 +239,16 @@ Type a prefix and press `Ctrl+Space` (or `Cmd+Space` on macOS).
   "[kode]": {
     "editor.tabSize": 4,
     "editor.insertSpaces": true
-  }
+  },
+  "kode.server.path": "kode",
+  "kode.trace.server": "off"
 }
 ```
+
+`kode.server.path` is the compiler the extension runs for `kode lsp`: a command
+on `PATH`, or an absolute path such as `/Users/you/Projects/Kode/target/debug/kode`.
+Set `kode.trace.server` to `messages` or `verbose` to see the JSON-RPC traffic in
+the **Kode Language Server** output channel.
 
 The compiler is the source of truth for formatting:
 
@@ -266,8 +278,11 @@ sure IntelliSense is enabled.
 **Indentation looks wrong.** Set `editor.insertSpaces` to `true` and
 `editor.tabSize` to `4`. Kode uses four spaces in the repository’s own code.
 
-**I need diagnostics or completion.** Those come from `kode lsp`, not from this
-extension. See the editor setup guide linked above.
+**Diagnostics, hover and completion are missing.** The extension could not find
+the compiler. Install `kode` so the command is on your `PATH`, or set
+`kode.server.path` to the binary. The install guide is linked above; the exact
+command the extension tried is in the **Kode Language Server** output channel
+(*View → Output*).
 
 ## Contributing
 

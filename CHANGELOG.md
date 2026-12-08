@@ -2,6 +2,21 @@
 
 All notable changes to the Kode Language Support extension are documented here.
 
+## [0.1.7] - 2026-12-08
+
+### Added
+
+- The extension now starts `kode lsp` and speaks LSP, so `.kode` files get the
+  compiler's own diagnostics, hover, completion, go to definition, references,
+  rename and formatting. This uses `vscode-languageclient` and requires VS Code
+  1.82 or newer.
+- Settings `kode.server.path` (the compiler to run, default `kode`) and
+  `kode.trace.server` (JSON-RPC tracing in the **Kode Language Server** output
+  channel). Changing `kode.server.path` restarts the server.
+- When `kode` cannot be found, an error message offers the install guide and the
+  setting, instead of failing silently; highlighting, snippets and the theme keep
+  working without the compiler.
+
 ## [0.1.6] - 2026-12-08
 
 ### Fixed
